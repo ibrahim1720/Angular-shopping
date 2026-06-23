@@ -1,0 +1,35 @@
+<div class="cart-panel">
+  <header class="cart-header">
+    <h2>Your Cart</h2>
+    <span class="badge">{{ cartItems.length }}</span>
+  </header>
+
+  <div class="cart-body">
+    @if (cartItems.length === 0) {
+      <div class="empty-state">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+        </svg>
+        <p>Your cart is empty.</p>
+      </div>
+    } @else {
+      <div class="cart-list">
+        @for (item of cartItems; track item.id) {
+          <div class="cart-item">
+
+            <div class="item-details">
+              <h4>{{ item.name }}</h4>
+              <p>Qty {{ item.quantity }}</p>
+            </div>
+
+            <div class="item-actions">
+              <span class="price">${{ item.price.toFixed(2) }}</span>
+              <button class="remove-btn" (click)="removeItem(item.id)">Remove</button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+</div>
