@@ -1,6 +1,6 @@
 export interface CartItem {
   id: number;
-  name: string;
+  title: string;
   price: number;
   description: string;
   quantity: number;
