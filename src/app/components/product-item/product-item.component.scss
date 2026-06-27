@@ -60,22 +60,53 @@
   overflow: hidden;
 }
 
-.add-btn {
+.product-actions {
   margin-top: auto;
+  display: flex;
+  gap: 0.5rem;
   width: 100%;
-  padding: 0.625rem;
-  background-color: #f8fafc;
-  color: #0f172a;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.75rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
 
-  &:hover {
-    background-color: #0f172a;
+  .view-btn, .add-btn, .delete-btn {
+    flex: 1;
+    padding: 0.625rem 0.25rem;
+    border-radius: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    box-sizing: border-box;
+  }
+
+  .view-btn {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    &:hover {
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+  }
+
+  .add-btn {
+    background-color: #4f46e5;
     color: #ffffff;
-    border-color: #0f172a;
+    border: none;
+    &:hover {
+      background-color: #4338ca;
+    }
+  }
+
+  .delete-btn {
+    background-color: #fef2f2;
+    color: #ef4444;
+    border: 1px solid #fee2e2;
+    &:hover {
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
   }
 }
+

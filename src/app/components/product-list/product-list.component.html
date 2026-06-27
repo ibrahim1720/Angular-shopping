@@ -1,23 +1,28 @@
 <div class="product-list">
   <header class="list-header">
-    <h1>Products</h1>
-    <p>Everything you need, right here.</p>
+    <div class="header-text">
+      <h1>Products</h1>
+      <p>Browse our catalog of items.</p>
+    </div>
+    <a class="btn-add-product" routerLink="/product-form/new">+ Add Product</a>
   </header>
 
   <div class="list-body">
-    @if (loading()) {
-      <p>Loading products...</p>
-    } @else if (error()) {
-      <p>{{ error() }}</p>
+    @if (products().length === 0) {
+      <div class="empty-state">
+        <p>No products in the catalog. Add some products to get started!</p>
+      </div>
     } @else {
       <div class="product-grid">
         @for (product of products(); track product.id) {
           <app-product-item
             [product]="product"
-            (addToCart)="onAddToCart($event)">
+            (addToCart)="onAddToCart($event)"
+            (delete)="onDeleteProduct($event)">
           </app-product-item>
-      }
+        }
       </div>
     }
   </div>
 </div>
+
